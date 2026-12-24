@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>栖屿 · 海边民宿 | 威海环海路</title>
+<meta name="description" content="栖屿海边民宿，威海环海路，推门是海，回头是家。三间客房，每间都有窗。">
+
+<!-- 字体：思源宋体（标题）+ 思源黑体（正文） -->
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+
+<style>
+/* =========================================================
+   1. 变量：配色与排版
+   ========================================================= */
+:root{
+  --ink:        #102c2b;   /* 深海墨绿：主文字 / 深色区块底 */
+  --ink-2:      #1d3d3b;
+  --ink-soft:   #4a625f;   /* 次级文字 */
+  --fog:        #f0eee8;   /* 海雾底色：浅色区块底 */
+  --sand:       #ded6c6;   /* 沙色：分隔线 / 边框 */
+  --glass:      #7fa39b;   /* 海玻璃绿：辅助色 */
+  --brass:      #b5873f;   /* 黄铜：唯一强调色 */
+  --white:      #fbf9f4;
+  --radius:     2px;       /* 统一小圆角，保持朴素 */
+  --maxw:       1180px;
+  --serif:      "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans:       "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* =========================================================
+   2. 基础
+   ========================================================= */
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+img{ display: block; width: 100%; height: 100%; object-fit: cover; }
+a{ color: inherit; text-decoration: none; }
+h1,h2,h3{ font-family: var(--serif); font-weight: 600; line-height: 1.3; margin: 0; letter-spacing: .02em; }
+p{ margin: 0; }
+ul{ margin: 0; padding: 0; list-style: none; }
+
+.wrap{ width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+.page{ display: none; }
+.page.is-active{ display: block; }
+
+/* 页头眉标：小写字母间距，像潮位牌上的刻度标签 */
+.eyebrow{
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+/* =========================================================
+   3. 顶部导航
+   ========================================================= */
+.site-header{
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(251,249,244,.94);
+  border-bottom: 1px solid var(--sand);
+  backdrop-filter: blur(6px);
+}
+.header-inner{
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; height: 72px;
+}
+.brand{ display: flex; align-items: baseline; gap: 10px; }
+.brand-mark{ font-family: var(--serif); font-size: 22px; font-weight: 700; letter-spacing: .12em; }
+.brand-sub{ font-size: 11px; letter-spacing: .22em; color: var(--ink-soft); text-transform: uppercase; }
+.nav{ display: flex; align-items: center; gap: 30px; }
+.nav a{
+  position: relative; font-size: 15px; color: var(--ink-soft);
+  padding: 4px 0; transition: color .25s;
+}
+.nav a::after{
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 0; height: 1px; background: var(--brass); transition: width .25s;
+}
+.nav a:hover{ color: var(--ink); }
+.nav a:hover::after{ width: 100%; }
+.nav a.is-current{ color: var(--ink); font-weight: 500; }
+.nav a.is-current::after{ width: 100%; }
+.header-tel{ font-size: 14px; color: var(--ink); letter-spacing: .04em; }
+.header-tel span{ color: var(--ink-soft); font-size: 12px; margin-right: 6px; }
+
+/* =========================================================
+   4. 首页：Hero
+   ========================================================= */
+.hero{
+  position: relative; min-height: 78vh; display: flex; align-items: flex-end;
+  color: var(--white); overflow: hidden;
+}
+.hero-media{ position: absolute; inset: 0; }
+/* 替换首页大图：改下面这张图的 src */
+.hero-media img{ height: 100%; }
+.hero-media::after{
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(9,26,25,.15) 0%, rgba(9,26,25,.30) 45%, rgba(9,26,25,.78) 100%);
+}
+.hero-inner{ position: relative; padding-bottom: 68px; padding-top: 120px; }
+.hero h1{
+  font-size: clamp(38px, 6vw, 72px);
+  font-weight: 700; letter-spacing: .06em; margin-top: 18px;
+}
+.hero-lead{
+  max-width: 30em; margin-top: 22px;
+  font-size: 16px; color: rgba(251,249,244,.86); font-weight: 300;
+}
+.hero-actions{ display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+
+/* 潮位线：页面签名元素，横贯内容的一条刻度线 */
+.tide{
+  display: flex; align-items: center; gap: 14px;
+  color: rgba(251,249,244,.55); font-size: 11px; letter-spacing: .2em;
+  margin-bottom: 8px;
+}
+.tide::before, .tide::after{ content: ""; height: 1px; background: currentColor; opacity: .5; }
+.tide::before{ width: 44px; }
+.tide::after{ flex: 1; }
+
+/* 按钮 */
+.btn{
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 26px;
+  font-size: 15px; letter-spacing: .06em;
+  border: 1px solid transparent; border-radius: var(--radius);
+  transition: background .25s, color .25s, border-color .25s;
+}
+.btn-solid{ background: var(--brass); color: #fff; }
+.btn-solid:hover{ background: #9d7132; }
+.btn-ghost{ border-color: rgba(251,249,244,.55); color: var(--white); }
+.btn-ghost:hover{ background: rgba(251,249,244,.12); border-color: var(--white); }
+.btn-dark{ background: var(--ink); color: var(--white); }
+.btn-dark:hover{ background: var(--ink-2); }
+.btn-outline{ border-color: var(--ink); color: var(--ink); }
+.btn-outline:hover{ background: var(--ink); color: var(--white); }
+
+/* =========================================================
+   5. 通用区块
+   ========================================================= */
+.section{ padding: 86px 0; }
+.section-tight{ padding: 62px 0; }
+.section-fog{ background: var(--fog); }
+.section-ink{ background: var(--ink); color: var(--white); }
+.section-head{ display: flex; flex-direction: column; gap: 12px; max-width: 46em; }
+.section-head h2{ font-size: clamp(26px, 3.4vw, 38px); }
+.section-head p{ color: var(--ink-soft); }
+.section-ink .section-head p{ color: rgba(251,249,244,.72); }
+.section-ink .eyebrow{ color: var(--glass); }
+
+/* 三格信息条 */
+.facts{
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--sand); border: 1px solid var(--sand);
+  margin-top: 46px;
+}
+.fact{ background: var(--white); padding: 30px 26px; }
+.section-fog .fact{ background: var(--fog); }
+.fact strong{
+  display: block; font-family: var(--serif); font-size: 20px;
+  font-weight: 600; margin-bottom: 6px;
+}
+.fact span{ font-size: 14px; color: var(--ink-soft); }
+
+/* 图文对开 */
+.split{
+  display: grid; grid-template-columns: 1.05fr .95fr;
+  gap: 56px; align-items: center;
+}
+.split-media{ aspect-ratio: 4 / 3; overflow: hidden; }
+.split-body{ display: flex; flex-direction: column; gap: 18px; }
+.split-body h2{ font-size: clamp(24px, 3vw, 34px); }
+.split-body p{ color: var(--ink-soft); }
+
+/* =========================================================
+   6. 室外景色：图片墙
+   ========================================================= */
+.gallery{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px; margin-top: 46px;
+}
+.gallery figure{
+  position: relative; margin: 0; overflow: hidden;
+  aspect-ratio: 4 / 3; background: var(--sand);
+}
+.gallery figure.tall{ aspect-ratio: 3 / 4; }
+.gallery img{ transition: transform .8s ease; }
+.gallery figure:hover img{ transform: scale(1.04); }
+.gallery figcaption{
+  position: absolute; left: 0; bottom: 0; right: 0;
+  padding: 26px 20px 16px;
+  font-size: 13px; letter-spacing: .08em; color: #fff;
+  background: linear-gradient(180deg, rgba(9,26,25,0) 0%, rgba(9,26,25,.72) 100%);
+}
+
+/* =========================================================
+   7. 房型卡片
+   ========================================================= */
+.rooms-grid{
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 26px; margin-top: 46px;
+}
+.room-card{
+  display: flex; flex-direction: column;
+  background: var(--white); border: 1px solid var(--sand);
+  transition: border-color .3s, transform .3s;
+}
+.room-card:hover{ border-color: var(--ink); }
+.room-card-link{ cursor: pointer; }
+.room-card-media{ aspect-ratio: 4 / 3; overflow: hidden; background: var(--sand); }
+.room-card-media img{ transition: transform .8s ease; }
+.room-card:hover .room-card-media img{ transform: scale(1.05); }
+.room-card-body{
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 24px 22px 26px; flex: 1;
+}
+.room-card-title{ display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.room-card-title h3{ font-size: 21px; }
+.room-price{ font-family: var(--serif); font-size: 19px; color: var(--brass); white-space: nowrap; }
+.room-price small{ font-family: var(--sans); font-size: 12px; color: var(--ink-soft); margin-left: 2px; }
+.room-desc{ font-size: 14px; color: var(--ink-soft); }
+.room-tags{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 14px; }
+.tag{
+  font-size: 12px; letter-spacing: .06em; color: var(--ink-soft);
+  border: 1px solid var(--sand); padding: 3px 10px; border-radius: 999px;
+}
+.room-more{
+  font-size: 13px; color: var(--brass); letter-spacing: .06em; margin-top: 4px;
+}
+.room-card:hover .room-more{ text-decoration: underline; }
+
+/* =========================================================
+   8. 房型详情页
+   ========================================================= */
+.detail-head{ padding: 54px 0 34px; }
+.breadcrumb{ font-size: 13px; color: var(--ink-soft); letter-spacing: .06em; }
+.breadcrumb a:hover{ color: var(--brass); }
+.detail-head h1{ font-size: clamp(28px, 4vw, 46px); margin-top: 14px; }
+.detail-sub{ display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 16px; font-size: 14px; color: var(--ink-soft); }
+
+.detail-media{ display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; }
+.detail-main{ aspect-ratio: 4 / 3; overflow: hidden; background: var(--sand); }
+.detail-thumbs{ display: grid; grid-template-rows: repeat(3, 1fr); gap: 14px; }
+.thumb{
+  position: relative; padding: 0; border: 1px solid transparent; background: var(--sand);
+  overflow: hidden; cursor: pointer; min-height: 90px;
+}
+.thumb img{ transition: opacity .3s; }
+.thumb:hover img{ opacity: .85; }
+.thumb.is-active{ border-color: var(--brass); }
+
+.detail-body{
+  display: grid; grid-template-columns: 1.4fr 1fr;
+  gap: 56px; padding: 54px 0 90px; align-items: start;
+}
+.detail-text{ display: flex; flex-direction: column; gap: 22px; }
+.detail-text h2{ font-size: 24px; }
+.detail-text p{ color: var(--ink-soft); }
+.amenities{
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px 26px; font-size: 14px; color: var(--ink-soft);
+}
+.amenities li{ display: flex; gap: 10px; align-items: flex-start; }
+.amenities li::before{
+  content: ""; flex: none; width: 5px; height: 5px; margin-top: 10px;
+  background: var(--brass); border-radius: 50%;
+}
+
+/* 预订卡片 */
+.booking{
+  border: 1px solid var(--sand); background: var(--fog);
+  padding: 30px 28px; display: flex; flex-direction: column; gap: 16px;
+  position: sticky; top: 96px;
+}
+.booking-price{ font-family: var(--serif); font-size: 34px; color: var(--ink); line-height: 1.1; }
+.booking-price small{ font-family: var(--sans); font-size: 13px; color: var(--ink-soft); }
+.booking-list{ display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--ink-soft); }
+.booking-list li{ display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dashed var(--sand); padding-bottom: 8px; }
+.booking-list li span:last-child{ color: var(--ink); }
+.booking .btn{ width: 100%; }
+.booking-note{ font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
+
+/* =========================================================
+   9. 页脚
+   ========================================================= */
+.site-footer{ background: var(--ink); color: rgba(251,249,244,.78); padding: 62px 0 34px; }
+.footer-grid{
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px;
+}
+.footer-brand{ font-family: var(--serif); font-size: 22px; color: var(--white); letter-spacing: .12em; }
+.footer-line{ font-size: 14px; margin-top: 12px; line-height: 1.9; }
+.footer-grid h4{
+  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--glass); margin: 0 0 14px;
+}
+.footer-grid ul{ display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.footer-grid a:hover{ color: var(--white); }
+.footer-bottom{
+  margin-top: 46px; padding-top: 20px; border-top: 1px solid rgba(251,249,244,.14);
+  font-size: 12px; color: rgba(251,249,244,.5); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
+}
+
+/* =========================================================
+   10. 响应式
+   ========================================================= */
+@media (max-width: 900px){
+  .split{ grid-template-columns: 1fr; gap: 30px; }
+  .rooms-grid{ grid-template-columns: 1fr 1fr; }
+  .detail-media{ grid-template-columns: 1fr; }
+  .detail-thumbs{ grid-template-rows: none; grid-template-columns: repeat(3, 1fr); }
+  .detail-body{ grid-template-columns: 1fr; gap: 34px; padding-bottom: 64px; }
+  .booking{ position: static; }
+  .footer-grid{ grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px){
+  .wrap{ padding: 0 18px; }
+  .header-inner{ height: 64px; gap: 12px; }
+  .nav{ gap: 16px; }
+  .nav a{ font-size: 14px; }
+  .header-tel{ display: none; }
+  .hero{ min-height: 66vh; }
+  .hero-inner{ padding-bottom: 46px; padding-top: 90px; }
+  .section{ padding: 58px 0; }
+  .facts{ grid-template-columns: 1fr; }
+  .gallery{ grid-template-columns: 1fr; gap: 12px; }
+  .gallery figure.tall{ aspect-ratio: 4 / 3; }
+  .rooms-grid{ grid-template-columns: 1fr; }
+  .amenities{ grid-template-columns: 1fr; }
+  .footer-grid{ grid-template-columns: 1fr; gap: 28px; }
+  .detail-thumbs{ gap: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     顶部导航（三个页面共用）
+     ===================================================== -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#/home">
+      <span class="brand-mark">栖屿</span>
+      <span class="brand-sub">Qiyu Seaside</span>
+    </a>
+    <nav class="nav" id="mainNav">
+      <a href="#/home" data-nav="home">首页</a>
+      <a href="#/outdoor" data-nav="outdoor">室外景色</a>
+      <a href="#/rooms" data-nav="rooms">房型</a>
+    </nav>
+    <a class="header-tel" href="tel:0631-0000000"><span>预订</span>0631-000 0000</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- =====================================================
+       页面 1：首页
+       ===================================================== -->
+  <section class="page" id="page-home" data-page="home">
+
+    <div class="hero">
+      <div class="hero-media">
+        <!-- 替换：首页主图 -->
+        <img src="https://aka.doubaocdn.com/s/l93ckGUFH6" alt="栖屿民宿外观，白色小楼与草地院子">
+      </div>
+      <div class="wrap hero-inner">
+        <div class="tide">威海 · 环海路 · 距沙滩步行 3 分钟</div>
+        <h1>推门是海<br>回头是家</h1>
+        <p class="hero-lead">
+          三层小楼只有三间客房，每间都开了大窗，早上有光，傍晚有风。
+          不赶行程的时候，可以在院子里坐到天黑。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#/rooms">看看房型</a>
+          <a class="btn btn-ghost" href="#/outdoor">先逛逛院子</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">About</span>
+          <h2>一间房、一片海、一顿现做的早餐</h2>
+          <p>栖屿是一栋三层的海边小楼，房子不大，能住的人也不多。我们更愿意把房间留得宽敞一点，把院子留得空一点。</p>
+        </div>
+
+        <div class="facts">
+          <div class="fact">
+            <strong>3 分钟</strong>
+            <span>步行到最近的沙滩，路上没有人行道要过</span>
+          </div>
+          <div class="fact">
+            <strong>3 间</strong>
+            <span>大床房、双床房、家庭房各一间，安静不吵</span>
+          </div>
+          <div class="fact">
+            <strong>7:30</strong>
+            <span>早餐现做，海菜包子、小咸菜和白粥</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section section-fog">
+      <div class="wrap split">
+        <div class="split-media">
+          <!-- 替换：首页第二张图 -->
+          <img src="https://aka.doubaocdn.com/s/bBQVmTCFIe" alt="民宿院子，种着花的小路通向海边">
+        </div>
+        <div class="split-body">
+          <span class="eyebrow">The Yard</span>
+          <h2>院子朝东，日落的时候整个院子是橘色的</h2>
+          <p>
+            出了院门就是一段石板小路，沿着花丛一直走到海堤上。
+            傍晚退潮，礁石会露出来，可以带孩子去翻小螃蟹；
+            涨潮的时候浪会拍在堤上，坐在院子里就能听见。
+          </p>
+          <p>
+            院子里有一张长桌和两把躺椅，晚上可以烧烤，也可以什么都不做。
+          </p>
+          <a class="btn btn-outline" href="#/outdoor">看更多室外照片</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Rooms</span>
+          <h2>三间客房</h2>
+          <p>每间房都带独立卫生间、空调和 100M 网络。点击大床房可以看房间里的更多照片。</p>
+        </div>
+
+        <div class="rooms-grid">
+          <!-- 大床房：整块可点击进入详情页 -->
+          <a class="room-card room-card-link" href="#/room-king">
+            <div class="room-card-media">
+              <img src="https://aka.doubaocdn.com/s/VZsoSJLW2l" alt="大床房，原木家具与落地窗">
+            </div>
+            <div class="room-card-body">
+              <div class="room-card-title">
+                <h3>海景大床房</h3>
+                <div class="room-price">¥428<small>/晚</small></div>
+              </div>
+              <p class="room-desc">32㎡ ｜ 1.8m 大床 ｜ 可住 2 人</p>
+              <div class="room-tags">
+                <span class="tag">海景窗</span>
+                <span class="tag">独立卫浴</span>
+              </div>
+              <span class="room-more">查看房间照片 →</span>
+            </div>
+          </a>
+
+          <div class="room-card">
+            <div class="room-card-media">
+              <img src="https://aka.doubaocdn.com/s/XwFAIxQQZw" alt="双床房，两张单人床与阳台门">
+            </div>
+            <div class="room-card-body">
+              <div class="room-card-title">
+                <h3>露台双床房</h3>
+                <div class="room-price">¥398<small>/晚</small></div>
+              </div>
+              <p class="room-desc">28㎡ ｜ 1.2m 单床 ×2 ｜ 可住 2 人</p>
+              <div class="room-tags">
+                <span class="tag">小露台</span>
+                <span class="tag">朋友同行</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="room-card">
+            <div class="room-card-media">
+              <img src="https://aka.doubaocdn.com/s/3s52jyNWJ1" alt="家庭房，原木墙面与两张床">
+            </div>
+            <div class="room-card-body">
+              <div class="room-card-title">
+                <h3>家庭房</h3>
+                <div class="room-price">¥468<small>/晚</small></div>
+              </div>
+              <p class="room-desc">36㎡ ｜ 1.8m 大床 + 1.2m 单床 ｜ 可住 3 人</p>
+              <div class="room-tags">
+                <span class="tag">亲子</span>
+                <span class="tag">带茶几</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- =====================================================
+       页面 2：室外景色
+       ===================================================== -->
+  <section class="page" id="page-outdoor" data-page="outdoor">
+    <div class="section-tight">
+      <div class="wrap">
+        <div class="tide">Outdoor</div>
+        <div class="section-head">
+          <span class="eyebrow">室外景色</span>
+          <h2>房子外面，才是住在这里的理由</h2>
+          <p>院子、小路、海堤、退潮后的礁石。四张照片都是在这一带拍的，从院门走到海边不超过三分钟。</p>
+        </div>
+
+        <div class="gallery">
+          <figure class="tall">
+            <!-- 替换：室外图 1 -->
+            <img src="https://aka.doubaocdn.com/s/bBQVmTCFIe" alt="院子里的白色小楼与柠檬树">
+            <figcaption>院子 · 白色小楼和夏天的柠檬树</figcaption>
+          </figure>
+          <figure class="tall">
+            <!-- 替换：室外图 2 -->
+            <img src="https://aka.doubaocdn.com/s/0UdI2X5fdA" alt="石板小路通向海边，路边开着花">
+            <figcaption>小路 · 沿花丛走到海堤上</figcaption>
+          </figure>
+          <figure>
+            <!-- 替换：室外图 3 -->
+            <img src="https://aka.doubaocdn.com/s/ifXPRBZcvM" alt="海面日落，夕阳落在海平线上">
+            <figcaption>日落 · 傍晚六点半的海面</figcaption>
+          </figure>
+          <figure>
+            <!-- 替换：室外图 4 -->
+            <img src="https://aka.doubaocdn.com/s/EbhKC7cCoC" alt="退潮后的沙滩与海浪">
+            <figcaption>退潮 · 浪一层一层推上沙滩</figcaption>
+          </figure>
+        </div>
+
+        <div class="facts" style="margin-top:34px;">
+          <div class="fact">
+            <strong>朝东</strong>
+            <span>早上五点半左右可以在海堤上看日出</span>
+          </div>
+          <div class="fact">
+            <strong>潮汐</strong>
+            <span>每天两次退潮，落潮时间每天往后推约 40 分钟</span>
+          </div>
+          <div class="fact">
+            <strong>停车</strong>
+            <span>院门口可停两辆车，提前说一声留位置</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       页面 3：房型列表
+       ===================================================== -->
+  <section class="page" id="page-rooms" data-page="rooms">
+    <div class="section-tight">
+      <div class="wrap">
+        <div class="tide">Rooms</div>
+        <div class="section-head">
+          <span class="eyebrow">房型</span>
+          <h2>三间房，都朝海</h2>
+          <p>房价含双人早餐，周末与节假日会上浮。点击大床房的照片可以进入房间详情页，看里面各个角度的照片。</p>
+        </div>
+
+        <div class="rooms-grid">
+          <a class="room-card room-card-link" href="#/room-king">
+            <div class="room-card-media">
+              <img src="https://aka.doubaocdn.com/s/VZsoSJLW2l" alt="海景大床房">
+            </div>
+            <div class="room-card-body">
+              <div class="room-card-title">
+                <h3>海景大床房</h3>
+                <div class="room-price">¥428<small>/晚</small></div>
+              </div>
+              <p class="room-desc">32㎡ ｜ 1.8m 大床 ｜ 可住 2 人</p>
+              <div class="room-tags">
+                <span class="tag">海景窗</span>
+                <span class="tag">独立卫浴</span>
+                <span class="tag">2 楼</span>
+              </div>
+              <span class="room-more">查看房间照片 →</span>
+            </div>
+          </a>
+
+          <div class="room-card">
+            <div class="room-card-media">
+              <img src="https://aka.doubaocdn.com/s/XwFAIxQQZw" alt="露台双床房">
+            </div>
+            <div class="room-card-body">
+              <div class="room-card-title">
+                <h3>露台双床房</h3>
+                <div class="room-price">¥398<small>/晚</small></div>
+              </div>
+              <p class="room-desc">28㎡ ｜ 1.2m 单床 ×2 ｜ 可住 2 人</p>
+              <div class="room-tags">
+                <span class="tag">小露台</span>
+                <span class="tag">可拼床</span>
+                <span class="tag">1 楼</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="room-card">
+            <div class="room-card-media">
+              <img src="https://aka.doubaocdn.com/s/3s52jyNWJ1" alt="家庭房">
+            </div>
+            <div class="room-card-body">
+              <div class="room-card-title">
+                <h3>家庭房</h3>
+                <div class="room-price">¥468<small>/晚</small></div>
+              </div>
+              <p class="room-desc">36㎡ ｜ 1.8m 大床 + 1.2m 单床 ｜ 可住 3 人</p>
+              <div class="room-tags">
+                <span class="tag">亲子</span>
+                <span class="tag">带茶几</span>
+                <span class="tag">3 楼</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top:30px; font-size:13px; color:var(--ink-soft);">
+          目前只有大床房做了详情页，另外两间可以直接打电话问，或者到店看房。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       页面 4：大床房详情
+       ===================================================== -->
+  <section class="page" id="page-room-king" data-page="room-king">
+    <div class="wrap">
+      <div class="detail-head">
+        <div class="breadcrumb"><a href="#/rooms">房型</a> ／ 海景大床房</div>
+        <h1>海景大床房</h1>
+        <div class="detail-sub">
+          <span>32㎡</span>
+          <span>1.8m 大床</span>
+          <span>可住 2 人</span>
+          <span>2 楼东侧</span>
+          <span>含双人早餐</span>
+        </div>
+      </div>
+
+      <div class="detail-media">
+        <div class="detail-main">
+          <!-- 详情主图，点右侧小图会切换这张 -->
+          <img id="detailMainImg" src="https://aka.doubaocdn.com/s/VZsoSJLW2l" alt="海景大床房主图">
+        </div>
+        <div class="detail-thumbs">
+          <button class="thumb is-active" type="button" data-src="https://aka.doubaocdn.com/s/VZsoSJLW2l" aria-label="查看第 1 张照片">
+            <img src="https://aka.doubaocdn.com/s/VZsoSJLW2l" alt="大床房全景">
+          </button>
+          <button class="thumb" type="button" data-src="https://aka.doubaocdn.com/s/S2wUZm4ldA" aria-label="查看第 2 张照片">
+            <img src="https://aka.doubaocdn.com/s/S2wUZm4ldA" alt="大床房的床与窗台">
+          </button>
+          <button class="thumb" type="button" data-src="https://aka.doubaocdn.com/s/HPERLv6YVi" aria-label="查看第 3 张照片">
+            <img src="https://aka.doubaocdn.com/s/HPERLv6YVi" alt="大床房的衣柜与书桌">
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-text">
+          <div>
+            <h2>房间是什么样</h2>
+            <p style="margin-top:12px;">
+              房间在二楼东侧，窗户朝东，早上六点前后整间房都是亮的。
+              床是 1.8 米大床，床垫偏软；靠窗一侧有一张圆桌和一把椅子，
+              可以坐着喝茶看海，也可以把电脑摊开办公。
+            </p>
+            <p style="margin-top:12px;">
+              墙和柜子都是原木色，灯光偏暖。卫生间在房间内侧，干湿分离，
+              热水器是 60 升的，两个人连着洗够用。
+            </p>
+          </div>
+
+          <div>
+            <h2>房间设施</h2>
+            <ul class="amenities" style="margin-top:14px;">
+              <li>1.8m 大床，含双人床品</li>
+              <li>独立卫浴，干湿分离</li>
+              <li>空调冷暖两用</li>
+              <li>100M 宽带 + 独立路由器</li>
+              <li>烧水壶、茶具、两瓶水</li>
+              <li>衣柜、书桌与台灯</li>
+              <li>吹风机、拖鞋、洗漱用品</li>
+              <li>朝东大窗，可开窗通风</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>入住说明</h2>
+            <p style="margin-top:12px;">
+              入住时间 14:00 之后，退房 12:00 之前。
+              不接待宠物；房间内不吸烟，院子里可以。
+              带孩子的家庭建议选三楼的家庭房，空间更大一些。
+            </p>
+          </div>
+        </div>
+
+        <aside class="booking">
+          <div>
+            <div class="booking-price">¥428<small> / 晚</small></div>
+            <p style="font-size:13px; color:var(--ink-soft); margin-top:6px;">含双人早餐，周末 ¥488</p>
+          </div>
+          <ul class="booking-list">
+            <li><span>面积</span><span>32㎡</span></li>
+            <li><span>床型</span><span>1.8m 大床 ×1</span></li>
+            <li><span>楼层</span><span>2 楼</span></li>
+            <li><span>窗景</span><span>朝东海景</span></li>
+            <li><span>可住</span><span>2 人</span></li>
+          </ul>
+          <a class="btn btn-dark" href="tel:0631-0000000">电话预订</a>
+          <p class="booking-note">
+            电话里说清日期和人数即可，到店付。旺季建议提前三天问一下有没有空房。
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =====================================================
+     页脚
+     ===================================================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">栖屿 · 海边民宿</div>
+        <p class="footer-line">
+          山东省威海市环海路 · 近金海滩<br>
+          电话 0631-000 0000 ／ 微信 qiyu-seaside
+        </p>
+      </div>
+      <div>
+        <h4>页面</h4>
+        <ul>
+          <li><a href="#/home">首页</a></li>
+          <li><a href="#/outdoor">室外景色</a></li>
+          <li><a href="#/rooms">房型</a></li>
+          <li><a href="#/room-king">海景大床房</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>入住</h4>
+        <ul>
+          <li>入住 14:00 ／ 退房 12:00</li>
+          <li>含双人早餐</li>
+          <li>院门口可停车</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 栖屿海边民宿</span>
+      <span>图片为示意图，实际以现场为准</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   极简 hash 路由：4 个「页面」其实是同一个文件里的 4 个区块
+   #/home  #/outdoor  #/rooms  #/room-king
+   ========================================================= */
+(function () {
+  var pages = document.querySelectorAll('[data-page]');
+  var navLinks = document.querySelectorAll('[data-nav]');
+
+  function currentKey() {
+    var raw = location.hash.replace(/^#\/?/, '').trim();
+    return raw === '' ? 'home' : raw;
+  }
+
+  function render() {
+    var key = currentKey();
+    var found = false;
+
+    pages.forEach(function (page) {
+      var on = page.getAttribute('data-page') === key;
+      page.classList.toggle('is-active', on);
+      if (on) { found = true; }
+    });
+
+    // 找不到就回首页
+    if (!found) {
+      location.hash = '#/home';
+      return;
+    }
+
+    // 导航高亮：详情页归属「房型」
+    var navKey = key === 'room-king' ? 'rooms' : key;
+    navLinks.forEach(function (link) {
+      link.classList.toggle('is-current', link.getAttribute('data-nav') === navKey);
+    });
+
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', render);
+  render();
+
+  /* ---------- 详情页主图切换 ---------- */
+  var mainImg = document.getElementById('detailMainImg');
+  var thumbs = document.querySelectorAll('.thumb');
+
+  thumbs.forEach(function (thumb) {
+    thumb.addEventListener('click', function () {
+      var src = thumb.getAttribute('data-src');
+      if (src && mainImg) { mainImg.setAttribute('src', src); }
+      thumbs.forEach(function (t) { t.classList.remove('is-active'); });
+      thumb.classList.add('is-active');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
